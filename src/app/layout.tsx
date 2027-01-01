@@ -96,6 +96,66 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const defaultOfferTerms = {
+    shippingDetails: {
+      "@type": "OfferShippingDetails",
+      doesNotShip: true,
+      shippingDestination: {
+        "@type": "DefinedRegion",
+        addressCountry: "IN",
+      },
+    },
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: "IN",
+      returnPolicyCategory: "https://schema.org/MerchantReturnUnlimitedWindow",
+      merchantReturnLink: "https://www.brcstar.in/terms",
+      returnMethod: "https://schema.org/ReturnInStore",
+      returnFees: "https://schema.org/FreeReturn",
+    },
+  };
+
+  const productCatalogJsonLd = [
+    {
+      slug: "starcraft-gt",
+      name: "BRC STAR StarCraft GT Hyper-Sedan",
+      description:
+        "Electric passenger hyper-sedan concept exploring dual-pack kinetic energy recovery architecture (TRL 3/4 R&D; indicative target pricing, not a binding quotation).",
+      images: [
+        "https://www.brcstar.in/brc-starcraft-gt-suv.png",
+        "https://www.brcstar.in/brc-starcraft-gt-side.png",
+      ],
+      price: "1650000",
+    },
+    {
+      slug: "starfleet-commercial",
+      name: "BRC STAR StarFleet Commercial Carrier",
+      description:
+        "Enterprise commercial logistics electric carrier concept exploring auxiliary kinetic harvesting (TRL 3/4 R&D; indicative target pricing, not a binding quotation).",
+      images: ["https://www.brcstar.in/starfleet-commercial.jpg"],
+      price: "2450000",
+    },
+  ].map((product) => ({
+    "@type": "Product",
+    "@id": `https://www.brcstar.in/vehicles/${product.slug}#product`,
+    name: product.name,
+    description: product.description,
+    image: product.images,
+    url: `https://www.brcstar.in/vehicles/${product.slug}`,
+    brand: {
+      "@type": "Brand",
+      name: "BRC STAR",
+    },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "INR",
+      price: product.price,
+      availability: "https://schema.org/PreOrder",
+      url: `https://www.brcstar.in/pre-book?model=${product.slug}`,
+      ...defaultOfferTerms,
+    },
+  }));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -137,40 +197,7 @@ export default function RootLayout({
           "@id": "https://www.brcstar.in/#organization",
         },
       },
-      {
-        "@type": "Product",
-        "@id": "https://www.brcstar.in/vehicles/starcraft-gt#product",
-        name: "BRC STAR StarCraft GT Hyper-Sedan",
-        description: "Next-generation electric passenger hyper-sedan with dual-pack kinetic energy recovery architecture.",
-        brand: {
-          "@type": "Brand",
-          name: "BRC STAR",
-        },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: "1650000",
-          availability: "https://schema.org/PreOrder",
-          url: "https://www.brcstar.in/pre-book?model=starcraft-gt",
-        },
-      },
-      {
-        "@type": "Product",
-        "@id": "https://www.brcstar.in/vehicles/starfleet-commercial#product",
-        name: "BRC STAR StarFleet Commercial Carrier",
-        description: "Enterprise commercial logistics electric carrier with auxiliary kinetic harvesting.",
-        brand: {
-          "@type": "Brand",
-          name: "BRC STAR",
-        },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: "2450000",
-          availability: "https://schema.org/PreOrder",
-          url: "https://www.brcstar.in/pre-book?model=starfleet-commercial",
-        },
-      },
+      ...productCatalogJsonLd,
       {
         "@type": "BreadcrumbList",
         "@id": "https://www.brcstar.in/#breadcrumb",
