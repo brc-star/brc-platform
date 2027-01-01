@@ -128,18 +128,26 @@ export function PreBookingDrawer() {
         {/* Body */}
         <div className="p-6 space-y-5 flex-1">
           {/* Token Summary Card */}
-          <div className="p-4 rounded-2xl bg-gradient-to-br from-cyan-50 via-white to-blue-50 dark:from-cyan-950/40 dark:via-[#0A0E1A] dark:to-blue-950/30 border border-cyan-200 dark:border-cyan-500/30 flex items-center justify-between gap-3">
-            <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 block">
-                Priority Reservation Token
-              </span>
-              <span className="text-2xl font-display font-extrabold text-slate-900 dark:text-white">
-                {formatInr(PREBOOK_TOKEN_AMOUNT_INR)}
+          <div className="p-4 rounded-2xl bg-gradient-to-br from-cyan-50 via-white to-blue-50 dark:from-cyan-950/40 dark:via-[#0A0E1A] dark:to-blue-950/30 border border-cyan-200 dark:border-cyan-500/30 space-y-2">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 block">
+                  Refundable Reservation Token
+                </span>
+                <span className="text-2xl font-display font-extrabold text-slate-900 dark:text-white">
+                  {formatInr(PREBOOK_TOKEN_AMOUNT_INR)}
+                </span>
+              </div>
+              <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-500/40 shrink-0">
+                100% Refundable
               </span>
             </div>
-            <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-500/40 shrink-0">
-              100% Refundable
-            </span>
+            <p className="text-[11px] font-mono text-slate-700 dark:text-slate-300">
+              Expression of interest only. No vehicle exists yet. Refund terms:{" "}
+              <Link href="/terms" onClick={closeDrawer} className="underline text-cyan-700 dark:text-cyan-400">
+                see Terms
+              </Link>.
+            </p>
           </div>
 
           {/* Model Preview */}
@@ -253,24 +261,27 @@ export function PreBookingDrawer() {
             </div>
           </div>
 
-          {/* Guarantees & Compliance */}
+          {/* Interest Terms, Refund Policy & Compliance */}
           <ul className="space-y-2 text-[11px] text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-[#0A0E1A] p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <span>
-                Priority manufacturing queue allocation ({COMMON_DISCLAIMERS.targetDelivery}).
+                <strong>Expression of Interest:</strong> No commercial vehicle exists yet; indicative prices are not a binding quotation ({COMMON_DISCLAIMERS.targetDelivery}).
               </span>
             </li>
             <li className="flex items-start gap-2">
               <ShieldCheck className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" />
               <span>
-                100% refundable ₹25,000 token within 7 business days upon cancellation request.
+                <strong>Refund Policy:</strong> Held by BRC STAR (OPC) PRIVATE LIMITED and 100% refundable within 7 business days prior to final VIN allocation. See{" "}
+                <Link href="/terms" onClick={closeDrawer} className="underline text-cyan-700 dark:text-cyan-400">
+                  Terms &amp; Refund Policy
+                </Link>.
               </span>
             </li>
             <li className="flex items-start gap-2">
               <Lock className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
               <span>
-                Processed in compliance with India DPDPA 2023. {COMMON_DISCLAIMERS.homologationNotice}.
+                Processed under India DPDPA 2023. {COMMON_DISCLAIMERS.homologationNotice}.
               </span>
             </li>
           </ul>
